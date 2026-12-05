@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Intercambio Rivera's</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Figtree:wght@400;600;700&family=Young+Serif&display=swap" rel="stylesheet">
+<script>
+  // Pega aquí la URL de tu aplicación web de Apps Script (termina en /exec).
+  // Si la dejas vacía, la página corre en modo demo y no guarda nada.
+  const API_URL = 'https://script.google.com/macros/s/AKfycbzocrephgtm_zoNs_RnXxNut24xNxVHZ6k61zHsudy4m8Wrn1EjXPCtSrBPn9yzyoVE/exec';
+</script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf7f0,#0c1712);--ink:light-dark(#1f1b17,#f2ede4);--mut:light-dark(#6a6259,#a9a194);--card:light-dark(#fff,#14241d);--line:light-dark(#e6ddcf,#2a3b33);--pine:light-dark(#0e3b2c,#0a2c21);--red:light-dark(#b3122e,#ff6b7c);--gold:#e2b04a;--soft:light-dark(#f4ede1,#1a2d25)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+.hand{font-family:Caveat,cursive;font-weight:700}.mut{color:var(--mut)}[hidden]{display:none!important}
+button,input,textarea{font:inherit}
+.btn{min-height:44px;padding:10px 20px;border-radius:999px;border:0;background:var(--red);color:#fff;font-weight:700;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}.btn:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input,textarea{width:100%;font-size:16px;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.demo{background:var(--gold);color:#2a1d00;text-align:center;padding:8px 16px;font-size:14px;font-weight:600}
+.top{background:var(--pine);color:#f6f1e7}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:end}
+.top h1{font-size:clamp(34px,5vw,52px);color:#fff}
+.top p{margin:12px 0 0;color:#d5e4d9;max-width:58ch;font-size:17px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.fact{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:6px 14px;font-size:14px}
+.fact b{color:var(--gold)}
+.gifts{height:180px}.gifts svg{width:100%;height:100%;display:block}
+@media(max-width:700px){.top .wrap{grid-template-columns:1fr}.gifts{height:130px}}
+</style>
+<div class="demo" id="demo" hidden>Modo demo: los datos no se guardan. Pega la URL de Apps Script en API_URL para usarla de verdad.</div>
+<header class="band top"><div class="wrap">
+  <div>
+    <h1>Intercambio navideño Rivera's</h1>
+    <p>Elige tu nombre, escribe qué te gustaría recibir y saca tu papelito. Solo tú sabes a quién le vas a regalar.</p>
+    <div class="facts" id="facts"></div>
+  </div>
+  <div class="gifts" aria-hidden="true">
+    <svg viewBox="0 0 360 180" preserveAspectRatio="xMidYMax meet">
+      <defs><linearGradient id="sh" x1="0" x2="1"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient></defs>
+      <ellipse cx="185" cy="174" rx="168" ry="6" fill="#000" opacity=".28"/>
+      <g transform="translate(34,80)">
+        <rect width="124" height="94" rx="4" fill="#b3122e"/><rect width="124" height="94" rx="4" fill="url(#sh)"/>
+        <rect x="-6" y="-18" width="136" height="24" rx="4" fill="#cf2340"/><rect x="-6" y="2" width="136" height="4" fill="#000" opacity=".15"/>
+        <rect x="54" y="-18" width="16" height="112" fill="#e2b04a"/>
+        <path d="M62 -18C40 -50 14 -30 40 -18Z M62 -18C84 -50 110 -30 84 -18Z" fill="#e2b04a"/><circle cx="62" cy="-18" r="7" fill="#f2c867"/>
+      </g>
+      <g transform="translate(170,104)">
+        <rect width="96" height="70" rx="4" fill="#f4ede1"/><rect width="96" height="70" rx="4" fill="url(#sh)"/>
+        <rect x="-5" y="-14" width="106" height="18" rx="4" fill="#fff8ec"/>
+        <rect x="40" y="-14" width="14" height="84" fill="#b3122e"/>
+        <path d="M47 -14C30 -38 10 -22 30 -14Z M47 -14C64 -38 84 -22 64 -14Z" fill="#b3122e"/>
+      </g>
+      <g transform="translate(276,132)">
+        <rect width="56" height="42" rx="3" fill="#e2b04a"/><rect width="56" height="42" rx="3" fill="url(#sh)"/>
+        <rect x="-4" y="-10" width="64" height="13" rx="3" fill="#f2c867"/><rect x="22" y="-10" width="11" height="52" fill="#0e3b2c"/>
+      </g>
+      <path d="M140 70 Q160 40 196 30" fill="none" stroke="#e2b04a" stroke-width="2"/>
+      <g transform="translate(192,8) rotate(14)">
+        <path d="M0 10 L14 0 H70 V40 H14 L0 30Z" fill="#fff8ec"/><circle cx="12" cy="20" r="4" fill="#0e3b2c"/>
+        <text x="24" y="29" font-family="Caveat,cursive" font-weight="700" font-size="22" fill="#b3122e">Para:</text>
+      </g>
+    </svg>
+  </div>
+</div></header>
+
+<style>
+.who h2{font-size:30px}
+.hello{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
+.hello .hand{font-size:40px;color:var(--red);line-height:1}
+.names{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.names button{width:100%;min-height:64px;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:8px 14px;cursor:pointer;color:var(--ink);display:flex;flex-direction:column;gap:0}
+.names button:hover{border-color:var(--red)}
+.names .nm{font-family:Caveat,cursive;font-weight:700;font-size:28px;line-height:1.1;overflow-wrap:anywhere}
+.names .st{font-size:13px;color:var(--mut)}
+.pin{margin-top:18px;max-width:520px;background:var(--card);border:1.5px solid var(--red);border-radius:18px;padding:22px}
+.pin .hand{font-size:40px;color:var(--red);line-height:1}
+.names button:disabled{cursor:default;opacity:.55;border-style:dashed}
+.names button:disabled:hover{border-color:var(--line)}
+.lbl{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.msg{font-size:14px;color:var(--mut)}.err{color:var(--red);font-weight:600}
+</style>
+<section class="band who" id="who" aria-live="polite"><div class="wrap">
+  <div id="whoBody"><h2>¿Quién eres?</h2><p class="mut">Cargando la lista…</p></div>
+  <form class="pin" id="pinBox" hidden novalidate></form>
+</div></section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
+@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.tag{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:26px 24px 24px;position:relative;box-shadow:0 18px 34px -26px rgba(0,0,0,.45)}
+.tag::before{content:"";position:absolute;top:20px;right:22px;width:14px;height:14px;border-radius:50%;border:2px solid var(--line);background:var(--bg)}
+.tag h2{font-size:30px;margin:0 30px 6px 0}
+.kicker{color:var(--mut);margin:0 0 16px}
+.to{font-size:clamp(40px,6vw,54px);line-height:1;color:var(--red);margin:2px 0 14px;overflow-wrap:anywhere}
+.pop{animation:pop .7s cubic-bezier(.2,1.6,.4,1)}@keyframes pop{from{transform:scale(.4) rotate(-8deg);opacity:0}}
+.field{margin:0 0 16px}.field>label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+.min{background:var(--soft);border-radius:10px;padding:8px 12px;font-size:14px;margin:0 0 10px}
+.wish{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.75fr) 44px;grid-template-areas:"t u x";gap:8px;margin-bottom:8px}
+.wish .t{grid-area:t}.wish .u{grid-area:u}.wish .x{grid-area:x}
+@media(max-width:520px){.wish{grid-template-columns:minmax(0,1fr) 44px;grid-template-areas:"t x" "u u";padding-bottom:8px;border-bottom:1px dashed var(--line)}}
+.x{width:44px;height:44px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:var(--mut);cursor:pointer;font-size:22px;line-height:1}
+ol.wl{margin:0;padding-left:22px;font-size:17px}ol.wl li{margin:6px 0}ol.wl a{color:var(--red);font-weight:600;white-space:nowrap}
+.note{background:var(--soft);border-radius:12px;padding:12px 14px;margin:12px 0 0;white-space:pre-wrap}
+.bowl{display:block;width:100%;max-width:300px;height:auto;margin:6px auto 0}
+</style>
+<main class="band" id="mainBand" hidden style="padding-top:0"><div class="wrap grid">
+  <section class="tag" id="mine" aria-live="polite"></section>
+  <section class="tag" id="draw" aria-live="polite"></section>
+</div></main>
+
+<style>
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding-top:20px;border-top:1px solid var(--line)}
+.how b{font-family:"Young Serif",Georgia,serif;font-weight:400;font-size:19px;display:block;margin-bottom:2px}
+.how p{margin:0;color:var(--mut);font-size:15px}
+@media(max-width:700px){.how{grid-template-columns:1fr}}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="how">
+    <div><b>1. Elige tu nombre</b><p>Tócalo en la lista. Este celular queda como tuyo y nadie más puede elegir ese nombre.</p></div>
+    <div><b>2. Anota tus deseos</b><p>Escribe varias opciones de regalo (mínimo $1,000) y, si quieres, un link de ejemplo.</p></div>
+    <div><b>3. Saca tu papelito</b><p>Te toca alguien que no eres tú y ves su lista al momento. Nadie más ve tu papelito.</p></div>
+  </div>
+  <p class="msg" style="margin-top:18px">¿Cambiaste de celular o alguien eligió tu nombre por error? Avísale al organizador para que lo libere.</p>
+  <p class="msg err" id="sys" role="status"></p>
+</div></section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl=u=>{u=String(u||'').trim();return /^https:\/\/\S+$/i.test(u)?u:''};
+const KEY='rivera-intercambio-sesion';
+const S={state:null,session:null,to:null,picking:null,editing:false,justDrew:false,busy:false};
+
+const BOWL=`<svg class="bowl" viewBox="0 0 300 120" aria-hidden="true"><ellipse cx="150" cy="114" rx="110" ry="5" fill="currentColor" opacity=".12"/>
+<g fill="#fff8ec" stroke="#d9cdb8"><path d="M96 52l26-16 14 22-26 14z"/><path d="M132 44l30-6 4 26-30 5z"/><path d="M168 40l26 12-10 24-26-11z"/><path d="M110 60l28-4 3 22-28 3z"/><path d="M150 58l30 2-2 24-30-2z"/></g>
+<path d="M60 58h180c0 34-38 54-90 54S60 92 60 58z" fill="#b3122e"/><path d="M60 58h180c-2 8-6 15-12 21H72c-6-6-10-13-12-21z" fill="#cf2340"/><rect x="56" y="52" width="188" height="10" rx="5" fill="#e2b04a"/></svg>`;
+
+/* ---------- API (Apps Script, o demo en memoria) ---------- */
+const DEMO=!API_URL;
+const demoDb={tokens:{},draws:{},people:["Carlos papá","Zulema","Marielos","Ana","Paty","Pancho chico","Rosario","Pedro","Perla","Abueli","Pancho papá","Carlitos","Ángel","Daniela","Raúl"].map(n=>({name:n,wishes:[],notes:''}))};
+function demoApi(action,b){
+  const pub=()=>({ok:true,config:{regalo_minimo:'$1,000 MXN',fecha:'',lugar:'',aviso:'',sorteo_abierto:true},people:demoDb.people.map(p=>({...p,claimed:!!demoDb.tokens[p.name],drew:!!demoDb.draws[p.name]}))});
+  if(action==='state')return pub();
+  const p=demoDb.people.find(x=>x.name===b.name);
+  if(!p)return{ok:false,error:'Ese nombre no está en la lista.'};
+  const t=demoDb.tokens[p.name];
+  if(!t){if(action!=='claim')return{ok:false,error:'LIBRE'};demoDb.tokens[p.name]=b.token}
+  else if(t!==b.token)return{ok:false,error:'OCUPADO'};
+  if(action==='claim'||action==='check')return{ok:true,name:p.name,to:demoDb.draws[p.name]||null};
+  if(action==='release'){delete demoDb.tokens[p.name];return{ok:true}}
+  if(action==='save'){p.wishes=(b.wishes||[]).filter(w=>w.t);p.notes=b.notes||'';return{ok:true}}
+  if(action==='draw'){
+    if(demoDb.draws[p.name])return{ok:true,to:demoDb.draws[p.name]};
+    const roster=demoDb.people.map(x=>x.name),taken=new Set(Object.values(demoDb.draws));
+    let c=roster.filter(n=>n!==p.name&&!taken.has(n));const o=roster.filter(n=>n!==p.name&&!demoDb.draws[n]);
+    if(o.length===1&&c.includes(o[0]))c=[o[0]];
+    const to=c[Math.floor(Math.random()*c.length)];demoDb.draws[p.name]=to;return{ok:true,to};
+  }
+  return{ok:false,error:'Acción no válida.'};
+}
+function friendly(r){
+  if(r&&!r.ok){r.code=r.error;
+    if(r.error==='OCUPADO')r.error='Ese nombre ya lo eligió alguien más. Si eres tú, pídele al organizador que lo libere.';
+    if(r.error==='LIBRE')r.error='Tu nombre quedó libre; elígelo otra vez en la lista.';}
+  return r;
+}
+async function api(action,body={}){
+  if(DEMO){await new Promise(r=>setTimeout(r,250));return friendly(JSON.parse(JSON.stringify(demoApi(action,body))))}
+  const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),20000);
+  try{
+    const r=action==='state'
+      ?await fetch(API_URL+'?action=state',{signal:ctl.signal})
+      :await fetch(API_URL,{method:'POST',body:JSON.stringify({action,...body}),signal:ctl.signal});
+    return friendly(await r.json());
+  }catch(e){return{ok:false,error:'No se pudo conectar. Revisa tu internet e intenta otra vez.'}}
+  finally{clearTimeout(t)}
+}
+
+/* ---------- Sesión guardada en este dispositivo ---------- */
+function loadSession(){try{const s=JSON.parse(localStorage.getItem(KEY)||'null');return s&&s.name&&s.token?s:null}catch(_){return null}}
+let DEVICE='';
+function deviceToken(){
+  if(DEVICE)return DEVICE;
+  try{DEVICE=localStorage.getItem(KEY+'-dispositivo')||''}catch(_){}
+  if(!DEVICE){DEVICE=(crypto.randomUUID?crypto.randomUUID():Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join(''));try{localStorage.setItem(KEY+'-dispositivo',DEVICE)}catch(_){}}
+  return DEVICE;
+}
+function saveSession(s){try{s?localStorage.setItem(KEY,JSON.stringify(s)):localStorage.removeItem(KEY)}catch(_){}}
+
+/* ---------- Render ---------- */
+const people=()=>(S.state&&S.state.people)||[];
+const person=n=>people().find(p=>p.name===n);
+function wishList(p){
+  const w=(p.wishes||[]).filter(x=>x&&x.t);
+  let h=w.length?`<ol class="wl">${w.map(x=>{const u=safeUrl(x.u);return `<li>${esc(x.t)}${u?` · <a href="${esc(u)}" target="_blank" rel="noopener">ver ejemplo</a>`:''}</li>`}).join('')}</ol>`:`<p class="mut">Todavía no anota opciones de regalo. Vuelve a revisar más tarde.</p>`;
+  if(p.notes)h+=`<p class="note"><b>Notas:</b> ${esc(p.notes)}</p>`;
+  return h;
+}
+
+function renderFacts(){
+  const c=(S.state&&S.state.config)||{},f=[];
+  f.push(['Regalo mínimo',c.regalo_minimo||'$1,000 MXN']);
+  if(c.fecha)f.push(['Fecha',c.fecha]);if(c.lugar)f.push(['Lugar',c.lugar]);
+  const ps=people();if(ps.length)f.push(['Ya sacaron papelito',ps.filter(p=>p.drew).length+' de '+ps.length]);
+  let h=f.map(([k,v])=>`<span class="fact">${k}: <b>${esc(v)}</b></span>`).join('');
+  if(c.aviso)h+=`<span class="fact">${esc(c.aviso)}</span>`;
+  $('facts').innerHTML=h;
+}
+
+function renderWho(){
+  const el=$('whoBody');
+  if(S.session){
+    el.innerHTML=`<div class="hello"><span>Hola,</span><span class="hand">${esc(S.session.name)}</span><button class="btn ghost" id="out">No soy yo</button><span class="msg" id="om"></span></div>`;
+    $('out').onclick=e=>arm(e.target,'¿Liberar este nombre? Toca otra vez',async()=>{
+      $('out').disabled=true;const r=await api('release',S.session);
+      if(!r.ok&&r.code!=='LIBRE'&&r.code!=='OCUPADO'){$('out').disabled=false;$('om').innerHTML=`<span class="err">${esc(r.error)}</span>`;return}
+      saveSession(null);S.session=null;S.to=null;S.editing=false;await refresh();
+    });
+    $('pinBox').hidden=true;return;
+  }
+  if(!S.state){el.innerHTML='<h2>¿Quién eres?</h2><p class="mut">Cargando la lista…</p>';return}
+  el.innerHTML=`<h2>¿Quién eres?</h2><p class="mut" style="margin:6px 0 0">Toca tu nombre. Al elegirlo, nadie más podrá entrar como tú.</p>
+  <ul class="names">${people().map(p=>`<li><button data-n="${esc(p.name)}"${p.claimed?' disabled':''}><span class="nm">${esc(p.name)}</span><span class="st">${p.claimed?'Ya lo eligieron':'Disponible'}</span></button></li>`).join('')}</ul>`;
+}
+$('whoBody').addEventListener('click',e=>{const b=e.target.closest('button[data-n]');if(b&&!b.disabled)openConfirm(b.dataset.n)});
+function arm(btn,label,fn){if(btn.dataset.arm){delete btn.dataset.arm;fn();return}btn.dataset.arm='1';const o=btn.textContent;btn.textContent=label;setTimeout(()=>{if(btn.isConnected&&btn.dataset.arm){delete btn.dataset.arm;btn.textContent=o}},4000)}
+
+function openConfirm(name){
+  const box=$('pinBox');box.hidden=false;
+  box.innerHTML=`<span class="mut">¿Eres</span><div class="hand">${esc(name)}?</div>
+  <p class="mut" style="margin:8px 0 0">Este celular quedará como el tuyo y nadie más podrá elegir este nombre.</p>
+  <div class="row"><button class="btn" id="pgo">Sí, soy yo</button><button type="button" class="btn ghost" id="pcn">No, regresar</button><span class="msg" id="pm"></span></div>`;
+  $('pgo').focus();box.scrollIntoView({block:'nearest',behavior:'smooth'});
+  $('pcn').onclick=()=>{box.hidden=true};
+  box.onsubmit=async e=>{
+    e.preventDefault();
+    $('pgo').disabled=true;$('pm').textContent='Entrando…';
+    const r=await api('claim',{name,token:deviceToken()});
+    if(!r.ok){$('pgo').disabled=false;$('pm').innerHTML=`<span class="err">${esc(r.error)}</span>`;if(r.code==='OCUPADO')refresh();return}
+    S.session={name,token:deviceToken()};saveSession(S.session);S.to=r.to||null;box.hidden=true;
+    await refresh();
+    if(!S.to)startEdit();
+  };
+}
+
+function renderMine(){
+  const el=$('mine');
+  if(S.editing)return;
+  const p=person(S.session.name);if(!p)return;
+  el.innerHTML=`<h2>Mi etiqueta</h2><p class="kicker">Así te ve quien te saque en el sorteo</p><div class="to hand">${esc(p.name)}</div>${wishList(p)}<div class="row"><button class="btn ghost" id="edit">Editar mis deseos</button></div>`;
+  $('edit').onclick=startEdit;
+}
+
+function addWish(w){
+  const d=document.createElement('div');d.className='wish';
+  d.innerHTML='<input class="t" maxlength="150" placeholder="Ej. audífonos inalámbricos" aria-label="Opción de regalo"><input class="u" maxlength="400" placeholder="Link https:// (opcional)" aria-label="Link de ejemplo" inputmode="url"><button type="button" class="x" aria-label="Quitar opción">×</button>';
+  d.querySelector('.t').value=w.t||'';d.querySelector('.u').value=w.u||'';
+  d.querySelector('.x').onclick=()=>d.remove();
+  $('wl').appendChild(d);return d;
+}
+
+function startEdit(){
+  S.editing=true;
+  const p=person(S.session.name)||{},min=(S.state.config&&S.state.config.regalo_minimo)||'$1,000 MXN';
+  $('mine').innerHTML=`<h2>Mi etiqueta</h2><p class="kicker">Los cambios los ve al momento quien te sacó.</p>
+  <form id="pf" novalidate>
+    <div class="field"><span class="lbl">Me gustaría recibir</span><p class="min">El regalo es de <b>${esc(min)}</b> como mínimo. Pon varias opciones para dar a escoger.</p><div id="wl"></div><button type="button" class="btn ghost" id="addw">Agregar otra opción</button></div>
+    <div class="field"><label for="nt">Tallas, colores, gustos o lo que no quieres</label><textarea id="nt" rows="3" maxlength="600" placeholder="Ej. talla M, me gusta el café, nada de perfumes"></textarea></div>
+    <div class="row"><button class="btn" id="sv">Guardar</button><button type="button" class="btn ghost" id="cn">Cancelar</button><span class="msg" id="sm"></span></div>
+  </form>`;
+  $('nt').value=p.notes||'';
+  ((p.wishes&&p.wishes.length)?p.wishes:[{},{},{}]).forEach(addWish);
+  $('addw').onclick=()=>{if($('wl').children.length<10)addWish({}).querySelector('.t').focus()};
+  $('cn').onclick=()=>{S.editing=false;renderMine()};
+  $('pf').onsubmit=async e=>{
+    e.preventDefault();
+    const wishes=[...document.querySelectorAll('#wl .wish')].map(d=>({t:d.querySelector('.t').value.trim(),u:d.querySelector('.u').value.trim()})).filter(w=>w.t);
+    $('sv').disabled=true;$('sm').textContent='Guardando…';
+    const r=await api('save',{...S.session,wishes,notes:$('nt').value.trim()});
+    if(!r.ok){$('sv').disabled=false;$('sm').innerHTML=`<span class="err">${esc(r.error)}</span>`;return}
+    S.editing=false;await refresh();
+  };
+}
+
+function renderDraw(){
+  const el=$('draw'),head='<h2>Mi papelito</h2>',c=S.state.config||{};
+  if(S.to){
+    const p=person(S.to);
+    el.innerHTML=`${head}<p class="kicker">Te tocó regalarle a</p><div class="to hand${S.justDrew?' pop':''}">${esc(S.to)}</div>${p?wishList(p):''}<div class="row"><button class="btn ghost" id="rf">Ver cambios en su lista</button></div><p class="msg" style="margin-top:12px">Es secreto: nadie más ve este papelito.</p>`;
+    S.justDrew=false;$('rf').onclick=refresh;return;
+  }
+  if(c.sorteo_abierto===false){el.innerHTML=head+`<p class="kicker">El sorteo todavía no está abierto. Mientras, anota tus deseos; aquí aparecerá el botón cuando se abra.</p>${BOWL}`;return}
+  const ps=people(),left=ps.filter(p=>!p.drew).length;
+  el.innerHTML=`${head}<p class="kicker">Te toca alguien distinto a ti y solo tú lo sabrás.</p>${BOWL}<div class="row" style="justify-content:center"><button class="btn" id="go"${S.busy?' disabled':''}>Sacar mi papelito</button></div><p class="msg" id="dm" style="text-align:center">${left} de ${ps.length} por sacar</p>`;
+  $('go').onclick=doDraw;
+}
+
+async function doDraw(){
+  if(S.busy)return;S.busy=true;$('go').disabled=true;$('dm').textContent='Revolviendo papelitos…';
+  const r=await api('draw',S.session);S.busy=false;
+  if(!r.ok){$('go').disabled=false;$('dm').innerHTML=`<span class="err">${esc(r.error)}</span>`;return}
+  S.to=r.to;S.justDrew=true;await refresh();
+}
+
+function renderAll(){
+  renderFacts();renderWho();
+  const on=!!(S.session&&S.state&&person(S.session.name));
+  $('mainBand').hidden=!on;
+  if(on){renderMine();renderDraw()}
+}
+
+async function refresh(){
+  const r=await api('state');
+  if(!r.ok){$('sys').textContent=r.error||'No se pudo cargar.';renderAll();return}
+  $('sys').textContent='';S.state=r;
+  if(S.session&&!person(S.session.name)){saveSession(null);S.session=null}
+  renderAll();
+}
+
+async function init(){
+  $('demo').hidden=!DEMO;
+  S.session=loadSession();
+  renderAll();
+  await refresh();
+  if(S.session){
+    const r=await api('check',S.session);
+    if(r.ok){S.to=r.to||null}
+    else{$('sys').textContent=r.error;if(/OCUPADO|LIBRE/.test(r.code||'')||/lista/.test(r.error||'')){saveSession(null);S.session=null}}
+    renderAll();
+  }
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!S.editing)refresh()});
+}
+init();
+}
+</script>
+</body></html>
